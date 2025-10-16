@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nephyy.tech - Segera Hadir</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Syne:wght@700&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --background: #ffffff;
+            --foreground: #18181b;
+            --muted-foreground: #71717a;
+            --border: #e4e4e7;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background);
+            color: var(--foreground);
+            overflow-x: hidden;
+        }
+
+        @keyframes move-grid {
+            from { background-position: 0 0; }
+            to { background-position: 50px 50px; }
+        }
+
+        #preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; justify-content: center; align-items: center;
+            z-index: 9999;
+            background-color: #111111;
+            background-image: 
+                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.07) 0, rgba(255, 255, 255, 0.07) 1px, transparent 1px, transparent 50px),
+                repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.07) 0, rgba(255, 255, 255, 0.07) 1px, transparent 1px, transparent 50px);
+            animation: 
+                preloader-fade-out 0.5s ease-in forwards 3.3s,
+                move-grid 10s linear infinite;
+        }
+
+        .logo-svg { width: 25vmin; max-width: 180px; overflow: visible; }
+        #blueprint-guides { opacity: 0; animation: guides-fade-in-out 2.3s ease-out forwards 0.2s; }
+        #logo-path { stroke-dasharray: 205; stroke-dashoffset: 205; animation: draw-logo 2s cubic-bezier(0.65, 0, 0.35, 1) forwards 0.5s; }
+        #logo-dot { opacity: 0; transform-origin: center; animation: pop-in 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards 2.8s; }
+
+        @keyframes guides-fade-in-out { 0% { opacity: 0; } 20% { opacity: 0.3; } 80% { opacity: 0.3; } 100% { opacity: 0; } }
+        @keyframes draw-logo { to { stroke-dashoffset: 0; } }
+        @keyframes pop-in { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        @keyframes preloader-fade-out { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+        
+        .page-wrapper {
+            opacity: 0;
+            animation: content-fade-in 0.8s ease-out forwards 3.5s;
+        }
+
+        @keyframes content-fade-in { 
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); } 
+        }
+
+        .coming-soon-section {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            box-sizing: border-box;
+        }
+
+        .content-wrapper {
+            max-width: 550px;
+        }
+
+        .main-icon {
+            color: var(--foreground);
+            background-color: #f4f4f5;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .content-wrapper h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.05em;
+            margin-bottom: 1rem;
+        }
+
+        .content-wrapper p {
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(1rem, 2.5vw, 1.15rem);
+            color: var(--muted-foreground);
+            margin: 0 auto 2.5rem;
+            line-height: 1.7;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .social-icons a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 52px;
+            height: 52px;
+            color: var(--muted-foreground);
+            text-decoration: none;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background-color: var(--background);
+            transition: all 0.2s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--foreground);
+            background-color: #f4f4f5;
+            border-color: #d4d4d8;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="preloader">
+        <svg class="logo-svg" viewBox="0 0 110 100" xmlns="http://www.w3.org/2000/svg">
+            <g id="blueprint-guides" stroke="#FFFFFF" stroke-width="1"><line x1="0" y1="50" x2="110" y2="50" /><line x1="50" y1="0" x2="50" y2="100" /></g>
+            <path id="logo-path" d="M20 80 L20 20 L80 80 L80 20" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle id="logo-dot" cx="94" cy="20" r="5" fill="#FFFFFF"/>
+        </svg>
+    </div>
+
+    <div class="page-wrapper">
+        <main>
+            <section class="coming-soon-section">
+                <div class="content-wrapper">
+                    <div class="main-icon">
+                        <i data-lucide="code-xml" size="32"></i>
+                    </div>
+                    <h1>Sesuatu yang Hebat Sedang Diciptakan</h1>
+                    <p>Website baru saya sedang dalam tahap akhir pengembangan. Sementara itu, mari terhubung di media sosial.</p>
+                    <div class="social-icons">
+                        <a href="https://instagram.com/shunsinee.x" target="_blank" rel="noopener noreferrer" title="Instagram">
+                            <i data-lucide="instagram"></i>
+                        </a>
+                        <a href="https://t.me/zxeexoxee" target="_blank" rel="noopener noreferrer" title="Telegram">
+                            <i data-lucide="send"></i>
+                        </a>
+                        <a href="https://wa.me/6281533331355" target="_blank" rel="noopener noreferrer" title="WhatsApp">
+                            <i data-lucide="message-circle"></i>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+</html>
